@@ -1,0 +1,33 @@
+{
+  "name": "app-attendance-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App movil Ionic React para asistencia academica.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "cap:sync": "npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.3.1",
+    "@capacitor/preferences": "8.0.1",
+    "@ionic/react": "8.8.4",
+    "@ionic/react-router": "8.8.4",
+    "ionicons": "8.0.13",
+    "qrcode.react": "4.2.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.3.1",
+    "@capacitor/cli": "8.3.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "typescript": "6.0.3",
+    "vite": "8.0.10"
+  }
+}
+

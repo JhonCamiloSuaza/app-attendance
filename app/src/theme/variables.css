@@ -1,0 +1,17 @@
+:root {
+  --ion-font-family: Inter, Arial, sans-serif;
+  --ion-color-primary: #1864ab;
+  --ion-color-primary-rgb: 24, 100, 171;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #155896;
+  --ion-color-primary-tint: #2f74b3;
+  --ion-color-secondary: #2f9e44;
+  --ion-color-secondary-rgb: 47, 158, 68;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-shade: #298b3c;
+  --ion-color-secondary-tint: #44a857;
+  --ion-background-color: #f6f7f9;
+  --ion-text-color: #18202a;
+  --app-accent: #f59f00;
+}
+
