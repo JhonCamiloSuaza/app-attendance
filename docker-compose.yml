@@ -23,8 +23,8 @@ services:
     container_name: app-attendance-api
     restart: unless-stopped
     depends_on:
-      mongo:
-        condition: service_healthy
+      db-seed:
+        condition: service_completed_successfully
     ports:
       - "${API_PORT:-4000}:4000"
     environment:
@@ -34,10 +34,19 @@ services:
       API_CORS_ORIGIN: ${API_CORS_ORIGIN:-*}
       QR_DEFAULT_TTL_MINUTES: ${QR_DEFAULT_TTL_MINUTES:-10}
 
+  app:
+    build:
+      context: ./app
+    container_name: app-attendance-app
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${APP_PORT:-8080}:80"
+
   db-seed:
     image: mongo:7
     container_name: app-attendance-db-seed
-    profiles: ["seed"]
     depends_on:
       mongo:
         condition: service_healthy

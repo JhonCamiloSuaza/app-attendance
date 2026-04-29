@@ -9,8 +9,7 @@
     "dev:app": "npm --prefix app run dev",
     "build": "npm --prefix back run build && npm --prefix app run build",
     "typecheck": "npm --prefix back run typecheck && npm --prefix app run typecheck",
-    "docker:up": "docker compose up -d mongo api",
-    "docker:seed": "docker compose --profile seed up db-seed",
+    "docker:up": "docker compose up -d",
     "docker:logs": "docker compose logs -f api mongo",
     "docker:down": "docker compose down"
   }
