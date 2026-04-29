@@ -29,4 +29,8 @@ Thumbs.db
 
 # local docker data if mounted manually
 db/data/
+db/mongo/*
+!db/mongo/README.md
 
+# real attendance data (sensitive)
+db/source/seed_asistencia_corhuila_sena_mongo_local.json

@@ -42,19 +42,19 @@ services:
       mongo:
         condition: service_healthy
     volumes:
-      - ./db/seeds:/seeds:ro
+      - ./db/scripts:/scripts:ro
       - ./db/source:/source:ro
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-attendance}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-attendance_dev_password}
       APP_ATTENDANCE_DB_NAME: ${APP_ATTENDANCE_DB_NAME:-app_attendance}
-      SEED_SOURCE_PATH: /source/seed_asistencia_corhuila_sena_mongo_local.json
+      SEED_SOURCE_PATH: ${SEED_SOURCE_PATH:-}
     command:
       - bash
       - -lc
       - >
         mongosh "mongodb://$${MONGO_INITDB_ROOT_USERNAME}:$${MONGO_INITDB_ROOT_PASSWORD}@mongo:27017/$${APP_ATTENDANCE_DB_NAME}?authSource=admin"
-        /seeds/initial-data.mongodb.js
+        /scripts/initial-data.mongodb.js
 
 volumes:
   app_attendance_mongo_data:

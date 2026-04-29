@@ -1,8 +1,27 @@
 const now = new Date();
-const sourcePath =
-  typeof process !== "undefined" && process.env.SEED_SOURCE_PATH
-    ? process.env.SEED_SOURCE_PATH
-    : "/source/seed_asistencia_corhuila_sena_mongo_local.json";
+const defaultSourcePaths = {
+  real: "/source/seed_asistencia_corhuila_sena_mongo_local.json",
+  synthetic: "/source/seed_asistencia_sintetica_mongo_local.json"
+};
+
+function resolveSourcePath() {
+  const envSourcePath =
+    typeof process !== "undefined" && process.env.SEED_SOURCE_PATH
+      ? String(process.env.SEED_SOURCE_PATH).trim()
+      : "";
+
+  if (envSourcePath) {
+    return envSourcePath;
+  }
+
+  if (fs.existsSync(defaultSourcePaths.real)) {
+    return defaultSourcePaths.real;
+  }
+
+  return defaultSourcePaths.synthetic;
+}
+
+const sourcePath = resolveSourcePath();
 
 const institutionIds = {
   SENA: ObjectId("660000000000000000000001"),
@@ -281,7 +300,7 @@ db.attendance_records.createIndex(
 db.attendance_records.createIndex({ sessionId: 1, status: 1, createdAt: -1 });
 
 printjson({
-  message: "Seed real de asistencia aplicado correctamente.",
+  message: "Seed de asistencia aplicado correctamente.",
   sourcePath,
   institutions: institutionDocs.length,
   academicUnits: activeUnitIds.length,

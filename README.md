@@ -35,6 +35,30 @@ npm run docker:up
 npm run docker:seed
 ```
 
+El seed funciona con switch automatico:
+
+- Si defines `SEED_SOURCE_PATH`, usa esa ruta.
+- Si no defines `SEED_SOURCE_PATH` y existe el archivo real local, usa el real.
+- Si no existe el real, usa el sintetico versionado en Git.
+
+Seed sintetico versionado:
+
+```text
+db/source/seed_asistencia_sintetica_mongo_local.json
+```
+
+Si quieres forzar una ruta especifica, configura `SEED_SOURCE_PATH` en `.env`:
+
+```env
+SEED_SOURCE_PATH=/source/seed_asistencia_corhuila_sena_mongo_local.json
+```
+
+Luego vuelve a ejecutar:
+
+```powershell
+npm run docker:seed
+```
+
 5. Validar API:
 
 ```powershell

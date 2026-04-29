@@ -12,7 +12,7 @@ Fecha: 2026-04-29
 | `npm --prefix app run build` | PASS | App Ionic/Vite compila a `app/dist` |
 | `npm run typecheck` | PASS | Validacion agregada |
 | `npm run build` | PASS | Build agregado |
-| `node --check db/seeds/initial-data.mongodb.js` | PASS | Seed sin error de sintaxis |
+| `node --check db/scripts/initial-data.mongodb.js` | PASS | Seed sin error de sintaxis |
 | `docker compose config` | PASS | Compose base valido |
 | `docker compose --profile seed config` | PASS | Compose con seed valido |
 | `docker compose up -d mongo api` | BLOQUEADO | Docker Desktop/Linux engine no disponible en la maquina |

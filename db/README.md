@@ -15,7 +15,13 @@ docker compose up -d mongo
 docker compose --profile seed up db-seed
 ```
 
-El seed lee la fuente real:
+El script ejecutable esta en:
+
+```text
+db/scripts/initial-data.mongodb.js
+```
+
+Ese script lee la fuente real:
 
 ```text
 db/source/seed_asistencia_corhuila_sena_mongo_local.json
