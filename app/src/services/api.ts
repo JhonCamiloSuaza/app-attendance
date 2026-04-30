@@ -4,7 +4,8 @@ import type {
   AttendanceSession,
   BackendStatus,
   Institution,
-  Person
+  Person,
+  RiskReport
 } from "../types/domain";
 
 type ApiEnvelope<T> = { data: T };
@@ -99,6 +100,14 @@ export class ApiClient {
     return (await this.request<ApiEnvelope<AttendanceSession[]>>(`/sessions${suffix}`)).data;
   }
 
+  async riskReport(unitId: string): Promise<RiskReport> {
+    return this.request<RiskReport>(`/units/${unitId}/risk-report`);
+  }
+
+  async resetAttendance(unitId: string): Promise<{ message: string }> {
+    return this.request<{ message: string }>(`/units/${unitId}/attendance`, { method: "DELETE" });
+  }
+
   attendanceUrl(session: AttendanceSession): string | null {
     if (session.attendanceUrl) return session.attendanceUrl;
     if (session.qrToken) return `${this.baseUrl}/attendance/${session.qrToken}`;
@@ -109,7 +118,11 @@ export class ApiClient {
     const url = options.rawPath ? `${this.baseUrl}${path}` : `${this.baseUrl}/api${path}`;
     const response = await fetch(url, {
       method: options.method ?? "GET",
-      headers: options.body ? { "Content-Type": "application/json" } : undefined,
+      headers: {
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
+        "Bypass-Tunnel-Reminder": "true",
+        "User-Agent": "AppAttendance/1.0"
+      },
       body: options.body ? JSON.stringify(options.body) : undefined
     });
 

@@ -42,6 +42,7 @@ import { PeoplePage } from "./pages/PeoplePage";
 import { ResultsPage } from "./pages/ResultsPage";
 import { SessionPage } from "./pages/SessionPage";
 import { UnitSelectionPage } from "./pages/UnitSelectionPage";
+import { RiskReportPage } from "./pages/RiskReportPage";
 
 const emptyStatus: BackendStatus = {
   valid: false,
@@ -64,6 +65,7 @@ export default function App() {
   const [absent, setAbsent] = useState<Person[]>([]);
   const [rejections, setRejections] = useState<AttendanceRecord[]>([]);
   const [history, setHistory] = useState<AttendanceSession[]>([]);
+  const [riskReport, setRiskReport] = useState<import("./types/domain").RiskReport | null>(null);
   const [loading, setLoading] = useState("");
   const [toast, setToast] = useState("");
 
@@ -247,6 +249,23 @@ export default function App() {
     setView("results");
   }
 
+  async function loadRiskReport() {
+    if (!api || !selectedUnit) return;
+    const data = await runTask("Cargando reporte de riesgo", () => api.riskReport(selectedUnit.id));
+    if (data) setRiskReport(data);
+  }
+
+  async function resetUnitAttendance() {
+    if (!api || !selectedUnit) return;
+    await runTask("Borrando registros...", () => api.resetAttendance(selectedUnit.id));
+    setToast("Historial borrado.");
+    setSession(null);
+    setPresent([]);
+    setAbsent([]);
+    setRejections([]);
+    setHistory([]);
+  }
+
   function navigate(nextView: ViewKey) {
     if (nextView === "institution") {
       void refreshInstitutions();
@@ -256,6 +275,9 @@ export default function App() {
     }
     if (nextView === "results") {
       void refreshResults();
+    }
+    if (nextView === "risk") {
+      void loadRiskReport();
     }
     setView(nextView);
   }
@@ -330,10 +352,13 @@ export default function App() {
           unit={selectedUnit}
           session={session}
           qrUrl={qrUrl}
+          people={people}
+          present={present}
+          rejections={rejections}
           onCreate={() => void createAttendanceSession()}
           onActivate={() => void activateAttendanceSession()}
           onClose={() => void closeAttendanceSession()}
-          onRefresh={() => void refreshSession()}
+          onRefresh={() => void refreshResults()}
         />
       );
     }
@@ -362,6 +387,17 @@ export default function App() {
       );
     }
 
+    if (view === "risk") {
+      return (
+        <RiskReportPage
+          institution={institution}
+          unit={selectedUnit}
+          report={riskReport}
+          onRefresh={() => void loadRiskReport()}
+        />
+      );
+    }
+
     return (
       <DashboardPage
         institution={institution}
@@ -369,6 +405,7 @@ export default function App() {
         people={people}
         session={session}
         onNavigate={(target) => navigate(target)}
+        onReset={() => void resetUnitAttendance()}
       />
     );
   }

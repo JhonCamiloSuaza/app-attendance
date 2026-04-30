@@ -72,11 +72,28 @@ Invoke-RestMethod http://localhost:4000/ready
 npm run dev:app
 ```
 
-La app permite configurar la URL activa del backend o tunel. En local usa:
+La app permite configurar la URL activa del backend. Tienes dos opciones:
 
-```text
-http://localhost:4000
-```
+### Opción A: Red Local (Más rápido)
+Usa tu IP local si el celular está en el mismo WiFi (ej: `http://192.168.1.15:4000`).
+
+### Opción B: Túnel Público con Cloudflare (Recomendado)
+Esta es la opción que permite que el sistema funcione con **cualquier internet y con cualquier plan de datos móviles**. 
+
+1. Ejecuta el túnel incluido:
+   ```powershell
+   .\cloudflared.exe tunnel --url http://localhost:4000
+   ```
+2. Copia la URL generada (ej: `https://milwaukee-consult-leon-plains.trycloudflare.com`).
+3. Pégala en la pantalla de **Configuración** de la App y presiona **Validar Conexión**.
+
+**IMPORTANTE:** Con esta URL, tus estudiantes podrán registrar asistencia desde sus celulares usando sus propios datos o cualquier Wi-Fi externo sin ningún bloqueo.
+
+## Funcionalidades Avanzadas (Fase 7)
+
+- **Muro Visual en Tiempo Real:** Actualización ultra-rápida (cada 2 segundos) en la pantalla de sesión QR para feedback inmediato de los registros.
+- **Alertas de Riesgo por Inasistencia:** Módulo que analiza automáticamente qué estudiantes están superando los umbrales de falla (20% alerta, 35% crítico).
+- **Limpieza de Registros:** Botón de reset directo desde la App para vaciar historiales de una materia específica sin usar scripts externos.
 
 ## Flujo de asistencia
 

@@ -21,6 +21,10 @@ const InstitutionSchema = new Schema(
     qr: {
       ttlMinutes: { type: Number, required: true, min: 1, max: 120 }
     },
+    riskThresholds: {
+      warning: { type: Number, default: 20 },
+      critical: { type: Number, default: 35 }
+    },
     active: { type: Boolean, required: true, default: true }
   },
   { collection: "institutions", timestamps: true }

@@ -392,3 +392,77 @@ export async function registerAttendanceByToken(token: string, documentoInput: s
     throw error;
   }
 }
+export async function getRiskReport(unitId: string) {
+  const id = ensureObjectId(unitId, "unitId");
+
+  const unit = await AcademicUnitModel.findOne({ _id: id, active: true }).lean();
+  if (!unit) {
+    throw notFound("Ficha o materia no encontrada", "UNIT_NOT_FOUND");
+  }
+
+  const institution = await InstitutionModel.findOne({ _id: unit.institutionId, active: true }).lean();
+  const thresholds = {
+    warning: (institution as { riskThresholds?: { warning?: number } })?.riskThresholds?.warning ?? 20,
+    critical: (institution as { riskThresholds?: { critical?: number } })?.riskThresholds?.critical ?? 35
+  };
+
+  // Count closed sessions for this unit
+  const totalSessions = await AttendanceSessionModel.countDocuments({
+    unitId: id,
+    status: "closed"
+  });
+
+  // Get all active enrollments for this unit
+  const enrollments = await EnrollmentModel.find({ unitId: id, active: true }).lean();
+
+  const report = await Promise.all(
+    enrollments.map(async (enrollment) => {
+      const personId = enrollment.personId as Types.ObjectId;
+      const person = await PersonModel.findById(personId).lean();
+      if (!person) return null;
+
+      const presentCount = await AttendanceRecordModel.countDocuments({
+        unitId: id,
+        personId,
+        status: "accepted"
+      });
+
+      const absentCount = Math.max(totalSessions - presentCount, 0);
+      const absenceRate = totalSessions > 0 ? Math.round((absentCount / totalSessions) * 100) : 0;
+
+      const riskLevel: "ok" | "warning" | "critical" =
+        absenceRate >= thresholds.critical ? "critical" :
+        absenceRate >= thresholds.warning ? "warning" :
+        "ok";
+
+      return {
+        person: serializePerson(person),
+        totalSessions,
+        presentCount,
+        absentCount,
+        absenceRate,
+        riskLevel
+      };
+    })
+  );
+
+  const filtered = report.filter(Boolean) as NonNullable<typeof report[number]>[];
+
+  // Sort: critical first, then warning, then ok; within each group by absenceRate desc
+  const order = { critical: 0, warning: 1, ok: 2 };
+  filtered.sort((a, b) => order[a.riskLevel] - order[b.riskLevel] || b.absenceRate - a.absenceRate);
+
+  return {
+    unit: serializeUnit(unit),
+    thresholds,
+    totalSessions,
+    data: filtered
+  };
+}
+
+export async function resetAttendance(unitId: string) {
+  const id = ensureObjectId(unitId, "unitId");
+  await AttendanceSessionModel.deleteMany({ unitId: id });
+  await AttendanceRecordModel.deleteMany({ unitId: id });
+  return { message: "Registros de asistencia eliminados correctamente para la unidad." };
+}

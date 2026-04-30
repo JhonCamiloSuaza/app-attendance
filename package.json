@@ -11,7 +11,8 @@
     "typecheck": "npm --prefix back run typecheck && npm --prefix app run typecheck",
     "docker:up": "docker compose up -d",
     "docker:logs": "docker compose logs -f api mongo",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "tunnel": "npx localtunnel --port 4000"
   }
 }
 

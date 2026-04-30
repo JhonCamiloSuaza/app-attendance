@@ -92,4 +92,24 @@ export type ViewKey =
   | "people"
   | "session"
   | "results"
-  | "history";
+  | "history"
+  | "risk";
+
+export type RiskLevel = "ok" | "warning" | "critical";
+
+export type PersonRisk = {
+  person: Person;
+  totalSessions: number;
+  presentCount: number;
+  absentCount: number;
+  absenceRate: number;
+  riskLevel: RiskLevel;
+};
+
+export type RiskReport = {
+  unit: AcademicUnit;
+  thresholds: { warning: number; critical: number };
+  totalSessions: number;
+  data: PersonRisk[];
+};
+

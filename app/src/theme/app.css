@@ -216,6 +216,7 @@ ion-segment {
 }
 
 @media (max-width: 520px) {
+
   .section-heading h1,
   .hero-panel h1 {
     font-size: 23px;
@@ -230,3 +231,343 @@ ion-segment {
   }
 }
 
+/* ─── Live Session Panel (Muro Visual) ─────────────────────────── */
+
+.live-session-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* QR + countdown */
+.qr-live-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px;
+  background: #fff;
+  border: 1px solid #dde2e8;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(18, 28, 45, 0.07);
+}
+
+.qr-wrapper {
+  position: relative;
+  display: inline-block;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qr-expired-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201, 42, 42, 0.82);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.countdown-block {
+  width: 100%;
+  max-width: 220px;
+}
+
+.countdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.countdown-time {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.countdown-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.countdown-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.9s linear, background 0.4s;
+}
+
+/* Live metrics */
+.live-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.live-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px;
+  border-radius: 10px;
+  border: 1px solid #dde2e8;
+  background: #fff;
+}
+
+.live-metric strong {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.live-metric span {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #5b6775;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.live-metric--present strong {
+  color: #2b8a3e;
+}
+
+.live-metric--absent strong {
+  color: #5b6775;
+}
+
+.live-metric--rejected strong {
+  color: #c92a2a;
+}
+
+/* Attendance Wall */
+.attendance-wall-section {
+  background: #fff;
+  border: 1px solid #dde2e8;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.wall-label {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5b6775;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.attendance-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+}
+
+/* Person card states */
+.person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 2px solid #e9ecef;
+  background: #f8f9fa;
+  transition: all 0.4s ease;
+  text-align: center;
+  min-height: 86px;
+  justify-content: center;
+}
+
+.person-card--present {
+  background: #ebfbee;
+  border-color: #2b8a3e;
+  animation: card-appear 0.5s ease;
+}
+
+.person-card--rejected {
+  background: #fff5f5;
+  border-color: #fa5252;
+  animation: card-shake 0.4s ease;
+}
+
+.person-card--pending {
+  opacity: 0.6;
+}
+
+.person-card-icon {
+  font-size: 22px;
+  color: #adb5bd;
+}
+
+.person-card--present .person-card-icon {
+  color: #2b8a3e;
+}
+
+.person-card--rejected .person-card-icon {
+  color: #fa5252;
+}
+
+.person-card-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #18202a;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.person-card-doc {
+  font-size: 10px;
+  color: #5b6775;
+}
+
+/* Events feed */
+.events-feed {
+  background: #fff;
+  border: 1px solid #dde2e8;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f3f5;
+  animation: slide-in 0.35s ease;
+}
+
+.event-row:last-child {
+  border-bottom: none;
+}
+
+.event-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.event-row--ok .event-icon {
+  color: #2b8a3e;
+}
+
+.event-row--ko .event-icon {
+  color: #fa5252;
+}
+
+.event-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18202a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-info span {
+  font-size: 11px;
+  color: #5b6775;
+}
+
+.event-time {
+  font-size: 11px;
+  color: #adb5bd;
+  flex-shrink: 0;
+}
+
+/* Animations */
+@keyframes card-appear {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes card-shake {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .attendance-wall {
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  }
+
+  .live-metrics {
+    gap: 6px;
+  }
+
+  .live-metric strong {
+    font-size: 22px;
+  }
+}
+
+/* Risk Report Styles */
+.risk-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.risk-critical { color: #c92a2a; background: #fff5f5; }
+.risk-warning { color: #e67700; background: #fff9db; }
+.risk-ok { color: #2b8a3e; background: #ebfbee; }
+.risk-critical-row { border-left: 4px solid #c92a2a; }
+.risk-warning-row { border-left: 4px solid #e67700; }
+.risk-ok-row { border-left: 4px solid #2b8a3e; }
+.risk-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.risk-row { display: flex; justify-content: space-between; padding: 12px; background: #fff; border: 1px solid #dde2e8; border-radius: 8px; }
+.risk-row-info strong { display: block; font-size: 14px; font-weight: 600; color: #18202a; }
+.risk-row-info span { display: block; font-size: 12px; color: #5b6775; margin-top: 4px; }
+.risk-row-stats { display: flex; align-items: center; gap: 16px; }
+.risk-stat { text-align: center; }
+.risk-stat strong { display: block; font-size: 16px; font-weight: 700; color: #18202a; }
+.risk-stat span { display: block; font-size: 10px; color: #5b6775; text-transform: uppercase; }
+.risk-summary-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+.risk-summary-item { display: flex; flex-direction: column; align-items: center; padding: 12px; background: #fff; border: 1px solid #dde2e8; border-radius: 8px; }
+.risk-summary-item ion-icon { font-size: 24px; margin-bottom: 4px; }
+.risk-summary-item strong { font-size: 20px; font-weight: 700; }
+.risk-summary-item span { font-size: 11px; color: #5b6775; text-transform: uppercase; }
+.risk-thresholds-note { display: flex; gap: 8px; padding: 12px; background: #fff; border: 1px solid #dde2e8; border-radius: 8px; margin-bottom: 16px; align-items: center; }
+.risk-thresholds-note ion-icon { font-size: 20px; color: #e67700; flex-shrink: 0; }
+.risk-thresholds-note span { font-size: 12px; color: #5b6775; line-height: 1.4; }

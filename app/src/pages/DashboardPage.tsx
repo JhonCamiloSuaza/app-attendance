@@ -1,10 +1,11 @@
-import { IonButton, IonIcon } from "@ionic/react";
+import { IonButton, IonIcon, useIonAlert } from "@ionic/react";
 import {
   clipboardOutline,
   listOutline,
   peopleOutline,
   qrCodeOutline,
-  timeOutline
+  timeOutline,
+  trashOutline
 } from "ionicons/icons";
 import { MetricGrid } from "../components/MetricGrid";
 import type { AcademicUnit, AttendanceSession, Institution, Person } from "../types/domain";
@@ -14,10 +15,12 @@ type DashboardPageProps = {
   unit: AcademicUnit | null;
   people: Person[];
   session: AttendanceSession | null;
-  onNavigate: (view: "units" | "people" | "session" | "results" | "history") => void;
+  onNavigate: (view: "units" | "people" | "session" | "results" | "history" | "risk") => void;
+  onReset: () => void;
 };
 
-export function DashboardPage({ institution, unit, people, session, onNavigate }: DashboardPageProps) {
+export function DashboardPage({ institution, unit, people, session, onNavigate, onReset }: DashboardPageProps) {
+  const [presentAlert] = useIonAlert();
   return (
     <section className="page-section">
       <div className="hero-panel">
@@ -57,6 +60,29 @@ export function DashboardPage({ institution, unit, people, session, onNavigate }
         <IonButton expand="block" fill="outline" onClick={() => onNavigate("history")}>
           <IonIcon icon={timeOutline} slot="start" />
           Historial
+        </IonButton>
+        <IonButton expand="block" color="warning" onClick={() => onNavigate("risk")} disabled={!unit}>
+          <IonIcon icon={timeOutline} slot="start" />
+          Alertas Riesgo
+        </IonButton>
+        <IonButton
+          expand="block"
+          color="danger"
+          fill="outline"
+          disabled={!unit}
+          onClick={() => {
+            presentAlert({
+              header: "Limpiar Asistencia",
+              message: "¿Estás seguro? Esto borrará TODO el historial y códigos QR de esta ficha/materia. Esta acción es irreversible.",
+              buttons: [
+                { text: "Cancelar", role: "cancel" },
+                { text: "Sí, borrar todo", role: "confirm", handler: onReset }
+              ]
+            });
+          }}
+        >
+          <IonIcon icon={trashOutline} slot="start" />
+          Limpiar Registros
         </IonButton>
       </div>
     </section>
